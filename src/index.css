@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.admin-theme-dark, .admin-theme-dark *));
+
+/* Admin Theme Custom Properties */
+.admin-theme-light {
+  --admin-bg-page: #FBFAF7;
+  --admin-bg-panel: #FFFFFF;
+  --admin-bg-surface: #FAF7F2;
+  --admin-border-panel: #D7CEBD;
+  --admin-border-subtle: #E8E3DF;
+  --admin-text-heading: #301813;
+  --admin-text-body: #301813;
+  --admin-text-muted: #715C47;
+  --admin-accent: #552E22;
+  --admin-accent-btn: #552E22;
+  --admin-accent-btn-hover: #301813;
+  --admin-accent-btn-text: #FBFAF7;
+  --admin-table-head: #F5F0E8;
+  --admin-table-row-hover: #FAF7F2;
+  --admin-badge-bg: #F4EFE6;
+  --admin-badge-border: #D7CEBD;
+  --admin-badge-text: #552E22;
+  --admin-input-bg: #FAF7F2;
+  --admin-input-border: #D7CEBD;
+  --admin-input-text: #301813;
+}
+
+.admin-theme-dark {
+  --admin-bg-page: #1F1917;
+  --admin-bg-panel: #241B18;
+  --admin-bg-surface: #1A1412;
+  --admin-border-panel: #715C47;
+  --admin-border-subtle: rgba(113, 92, 71, 0.4);
+  --admin-text-heading: #FBFAF7;
+  --admin-text-body: #FBFAF7;
+  --admin-text-muted: #9B8C79;
+  --admin-accent: #D7CEBD;
+  --admin-accent-btn: #301813;
+  --admin-accent-btn-hover: #552E22;
+  --admin-accent-btn-text: #FBFAF7;
+  --admin-table-head: #1A1412;
+  --admin-table-row-hover: #291F1C;
+  --admin-badge-bg: #1A1412;
+  --admin-badge-border: #715C47;
+  --admin-badge-text: #D7CEBD;
+  --admin-input-bg: #1A1412;
+  --admin-input-border: #715C47;
+  --admin-input-text: #FBFAF7;
+}
+
+/* Scoped Dark Mode Overrides for Admin Panel */
+.admin-theme-dark .bg-\[\#FFFFFF\],
+.admin-theme-dark .bg-white {
+  background-color: #241B18 !important;
+}
+
+.admin-theme-dark .bg-\[\#FAF7F2\],
+.admin-theme-dark .bg-\[\#F4EFE6\],
+.admin-theme-dark .bg-\[\#F5F0E8\] {
+  background-color: #1A1412 !important;
+}
+
+.admin-theme-dark .text-\[\#301813\] {
+  color: #FBFAF7 !important;
+}
+
+.admin-theme-dark .text-\[\#715C47\] {
+  color: #9B8C79 !important;
+}
+
+.admin-theme-dark .border-\[\#D7CEBD\],
+.admin-theme-dark .border-\[\#E8E3DF\] {
+  border-color: rgba(113, 92, 71, 0.45) !important;
+}
+
+.admin-theme-dark .divide-\[\#E8E3DF\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(113, 92, 71, 0.35) !important;
+}
+
+.admin-theme-dark .divide-\[\#D7CEBD\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(113, 92, 71, 0.35) !important;
+}
+
+.admin-theme-dark select option {
+  background-color: #1A1412 !important;
+  color: #FBFAF7 !important;
+}
+
+/* Booth Simulator Viewport Isolation: Only stretch children inside the virtual canvas */
+.booth-simulator-canvas .h-screen,
+.booth-simulator-canvas .min-h-screen,
+.booth-simulator-canvas .max-h-screen {
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+}
+
+@layer utilities {
+
+  /* Keyframe Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleUp {
+    from {
+      transform: scale(0.7);
+      opacity: 0;
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes newspaperReveal {
+    0% {
+      opacity: 0;
+      transform: scale(0.92) translateY(30px);
+      filter: blur(4px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-scaleUp {
+    animation: scaleUp 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-slideInLeft {
+    animation: slideInLeft 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-slideInRight {
+    animation: slideInRight 550ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-slideInUp {
+    animation: slideInUp 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-newspaperReveal {
+    animation: newspaperReveal 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}

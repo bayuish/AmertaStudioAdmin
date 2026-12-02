@@ -1,0 +1,72 @@
+:root {
+  /* Brand Colors - Rich Heritage Palette */
+  --color-brand-primary: #552E22;
+  --color-brand-dark: #3A1C15;
+  --color-secondary: #715C47;
+  --color-brass: #9B8C79;
+  --color-brass-light: #C4B59D;
+
+  /* Paper / Warm Vintage Surfaces */
+  --color-paper: #F6F1E7;
+  --color-paper-light: #FAF7F0;
+  --color-surface: #EBE4D5;
+  --color-background: #F6F1E7;
+  --color-card-bg: #EFE8DA;
+
+  /* Ink / Rich Editorial Text */
+  --color-ink: #241411;
+  --color-muted: #786C63;
+  --color-ink-light: #483B34;
+
+  /* Font Families */
+  --font-serif: 'Newsreader', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Touch & Dimensions */
+  --min-touch-target: 64px;
+  --primary-cta-height: 88px;
+
+  /* Radius */
+  --radius-image: 6px;
+  --radius-control: 8px;
+  --radius-button: 12px;
+  --radius-dialog: 16px;
+  --radius-panel: 20px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #F4EFE6;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brass);
+  border-radius: 4px;
+}
